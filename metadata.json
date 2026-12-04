@@ -1,0 +1,8 @@
+{
+  "name": "Retroweb+",
+  "description": "Replongez dans l\u0027Internet de 1998 à 2006 : Google 1998, Lycos 1999, Caramail 2000 et YouTube 2005 réunis dans une interface fidèle à la Wayback Machine.+20 sites internet de l\u0027époque, Lycos, jeuxvideo.com etc... ",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

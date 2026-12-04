@@ -1,0 +1,209 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html {
+    font-size: 16px;
+    overflow-x: hidden;
+  }
+
+  body {
+    overflow-x: hidden;
+    margin: 0;
+  }
+}
+
+/* Windows 98 / Netscape beveled surfaces & authentic 90s primitives */
+.win98-outset {
+  background-color: #c0c0c0;
+  border-top: 2px solid #ffffff;
+  border-left: 2px solid #ffffff;
+  border-right: 2px solid #404040;
+  border-bottom: 2px solid #404040;
+  box-shadow: inset -1px -1px 0 #808080, inset 1px 1px 0 #dfdfdf;
+}
+
+.win98-inset {
+  background-color: #ffffff;
+  border-top: 2px solid #404040;
+  border-left: 2px solid #404040;
+  border-right: 2px solid #ffffff;
+  border-bottom: 2px solid #ffffff;
+  box-shadow: inset 1px 1px 0 #808080;
+}
+
+.win98-btn {
+  background-color: #d4d0c8;
+  color: #000000;
+  border-top: 2px solid #ffffff;
+  border-left: 2px solid #ffffff;
+  border-right: 2px solid #404040;
+  border-bottom: 2px solid #404040;
+  box-shadow: inset -1px -1px 0 #808080;
+  font-family: Tahoma, Arial, Helvetica, sans-serif;
+  cursor: pointer;
+}
+
+.win98-btn:hover:not(:disabled) {
+  background-color: #dcd8d0;
+}
+
+.win98-btn:active:not(:disabled),
+.win98-btn-active {
+  background-color: #e6e4de;
+  border-top: 2px solid #404040;
+  border-left: 2px solid #404040;
+  border-right: 2px solid #ffffff;
+  border-bottom: 2px solid #ffffff;
+  box-shadow: inset 1px 1px 0 #808080;
+}
+
+.win98-btn:disabled {
+  color: #777777;
+  cursor: not-allowed;
+}
+
+/* Classic 90s link states */
+.retro-link {
+  color: #0000ff;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.retro-link:visited {
+  color: #551a8b;
+}
+
+.retro-link-visited {
+  color: #551a8b;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.retro-link:hover,
+.retro-link-visited:hover {
+  color: #cc0000;
+}
+
+/* Period fonts */
+.font-retro-serif {
+  font-family: "Times New Roman", Times, Georgia, serif;
+}
+
+.font-retro-sans {
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.font-retro-verdana {
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+
+.font-retro-mono {
+  font-family: "Courier New", Courier, monospace;
+}
+
+/* Authentic 90s marquee animation (respects reduced motion) */
+@keyframes retro-marquee {
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+.retro-marquee-track {
+  display: inline-block;
+  white-space: nowrap;
+  animation: retro-marquee 18s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .retro-marquee-track {
+    animation: none;
+    transform: none;
+    white-space: normal;
+  }
+}
+
+/* BIG accessibility mode scales only main content, never the Alphabette double header */
+.retroweb-big-mode {
+  font-size: 20px;
+  line-height: 1.55;
+}
+
+.retroweb-big-mode input,
+.retroweb-big-mode select,
+.retroweb-big-mode textarea,
+.retroweb-big-mode button {
+  font-size: 17px;
+}
+
+@media print {
+  .no-print {
+    display: none;
+  }
+}
+
+/* Windows 95/98 teal desktop subtle dither pattern */
+.win98-desktop-bg {
+  background-color: #008080;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 0),
+    radial-gradient(rgba(0, 0, 0, 0.12) 1px, transparent 0);
+  background-size: 8px 8px;
+  background-position: 0 0, 4px 4px;
+}
+
+/* Windows 98 classic title bar gradient */
+.win98-titlebar {
+  background: linear-gradient(90deg, #000080 0%, #1084d0 100%);
+  color: #ffffff;
+}
+
+/* MSN Messenger WIZZ window shake animation */
+@keyframes msn-wizz-shake {
+  0%, 100% { transform: translate(0, 0); }
+  12% { transform: translate(-8px, -4px); }
+  25% { transform: translate(8px, 4px); }
+  37% { transform: translate(-7px, 5px); }
+  50% { transform: translate(7px, -5px); }
+  62% { transform: translate(-6px, 3px); }
+  75% { transform: translate(6px, -3px); }
+  88% { transform: translate(-3px, 2px); }
+}
+
+.msn-wizz-active {
+  animation: msn-wizz-shake 0.45s ease-in-out 2;
+}
+
+/* 90s Under Construction animated hazard stripes */
+@keyframes construction-stripes {
+  0% { background-position: 0 0; }
+  100% { background-position: 40px 0; }
+}
+
+.retro-hazard-bar {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #ffcc00,
+    #ffcc00 10px,
+    #111111 10px,
+    #111111 20px
+  );
+  background-size: 40px 40px;
+  animation: construction-stripes 1.2s linear infinite;
+}
+
+/* Skyblog period Comic Sans / Verdana stack */
+.font-skyblog {
+  font-family: "Comic Sans MS", "Chalkboard SE", Verdana, Arial, sans-serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .msn-wizz-active,
+  .retro-hazard-bar {
+    animation: none;
+  }
+}
+
