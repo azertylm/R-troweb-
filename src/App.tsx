@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { AlphabetteHeader } from './components/AlphabetteHeader';
 import { RetroBrowserChrome } from './components/RetroBrowserChrome';
 import { RetroDesktop } from './components/RetroDesktop';
 import { AltaVista1998Module } from './components/modules/AltaVista1998Module';
@@ -63,23 +62,9 @@ export default function App() {
 
   const lastVisitedSite: SiteId | null = recentSites[0] ?? null;
 
-  const [bigMode, setBigMode] = useState<boolean>(() => {
-    try {
-      return localStorage.getItem('retroweb_big_mode') === 'true';
-    } catch {
-      return false;
-    }
-  });
-
-  const [darkMode, setDarkMode] = useState<boolean>(() => {
-    try {
-      return localStorage.getItem('retroweb_dark_mode') === 'true';
-    } catch {
-      return false;
-    }
-  });
-
-  const [isSpeaking, setIsSpeaking] = useState(false);
+  // BIG et jour/nuit sont gérés par la barre officielle Alphabette (alphabette-barre.js) :
+  // l'appli suit ses réglages (classe .dark pour Tailwind, classe retroweb-big-mode pour le contenu).
+  const [bigMode, setBigMode] = useState<boolean>(false);
 
   const [navState, setNavState] = useState<RetroNavigationState>({
     url: 'http://www.google.com/intl/fr/',
@@ -90,28 +75,18 @@ export default function App() {
   const mainRef = useRef<HTMLElement | null>(null);
   const moduleRefs = useRef<Partial<Record<ActiveSiteId, RetroModuleHandle | null>>>({});
 
-  // Sync .dark on <html>
   useEffect(() => {
     const root = document.documentElement;
-    if (darkMode) {
-      root.classList.add('dark');
-    } else {
-      root.classList.remove('dark');
-    }
-    try {
-      localStorage.setItem('retroweb_dark_mode', String(darkMode));
-    } catch {
-      // ignore
-    }
-  }, [darkMode]);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem('retroweb_big_mode', String(bigMode));
-    } catch {
-      // ignore
-    }
-  }, [bigMode]);
+    const suivre = () => {
+      root.classList.toggle('dark', root.getAttribute('data-ab-theme') === 'nuit');
+      const zoom = parseFloat(root.style.getPropertyValue('--ab-zoom') || '1');
+      setBigMode(zoom > 1);
+    };
+    suivre();
+    const obs = new MutationObserver(suivre);
+    obs.observe(root, { attributes: true, attributeFilter: ['data-ab-theme', 'style', 'class'] });
+    return () => obs.disconnect();
+  }, []);
 
   useEffect(() => {
     try {
@@ -173,41 +148,14 @@ export default function App() {
     }
   };
 
+
   const handleNavChange = useCallback((state: RetroNavigationState) => {
     setNavState(state);
   }, []);
 
-  const handleReadAloud = () => {
-    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
-    if (isSpeaking) {
-      window.speechSynthesis.cancel();
-      setIsSpeaking(false);
-      return;
-    }
-    const text = mainRef.current?.innerText?.replace(/\s+/g, ' ').trim();
-    if (!text) return;
-    window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(text.slice(0, 1200));
-    utterance.lang = 'fr-FR';
-    utterance.rate = 0.98;
-    utterance.onend = () => setIsSpeaking(false);
-    utterance.onerror = () => setIsSpeaking(false);
-    setIsSpeaking(true);
-    window.speechSynthesis.speak(utterance);
-  };
-
   return (
     <div className="min-h-screen w-full overflow-x-hidden bg-[#d4d0c8] text-[#111111] dark:bg-slate-950 dark:text-slate-100">
-      {/* 1. Double barre obligatoire Alphabette (intacte, tailles en px fixes, isolée du mode BIG) */}
-      <AlphabetteHeader
-        bigMode={bigMode}
-        onToggleBigMode={() => setBigMode((b) => !b)}
-        darkMode={darkMode}
-        onToggleDarkMode={() => setDarkMode((d) => !d)}
-        onResetHome={handleReturnDesktop}
-        onReadAloud={handleReadAloud}
-        isSpeaking={isSpeaking}
-      />
+      {/* 1. La double barre Alphabette officielle est chargée par index.html (alphabette-barre.js). */}
 
       {/* 2. Barre rétro sticky fine affichée uniquement lorsqu'un site est ouvert */}
       {activeSite && (
